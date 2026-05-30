@@ -1,0 +1,295 @@
+/* =============================================
+   style.css – Dashboard SCADA Industrial
+   Cores: cinza escuro, azul, verde/laranja/vermelho
+   Fonte monoespaçada para visual de painel
+   ============================================= */
+
+/* Reset básico */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: 'Courier New', Courier, monospace;
+  background-color: #f0f2f5;
+  color: #1a1a2e;
+  min-height: 100vh;
+}
+
+/* ── Topo / Header ── */
+.topo {
+  background-color: #1a1a2e;
+  color: white;
+  padding: 16px 28px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 3px solid #1e7bef;
+}
+
+.topo-titulo {
+  font-size: 18px;
+  font-weight: bold;
+  letter-spacing: 2px;
+}
+
+.topo-sub {
+  font-size: 11px;
+  color: #8892b0;
+  margin-top: 2px;
+}
+
+.relogio {
+  font-size: 20px;
+  font-weight: bold;
+  color: #0fa3b1;
+  letter-spacing: 2px;
+}
+
+/* ── Área principal ── */
+.painel {
+  max-width: 860px;
+  margin: 24px auto;
+  padding: 0 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+/* ── Cards ── */
+.card {
+  background-color: white;
+  border: 1px solid #dde1ea;
+  border-top: 3px solid #1e7bef;
+  border-radius: 8px;
+  padding: 20px 24px;
+}
+
+.card-label {
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  color: #8892b0;
+  margin-bottom: 14px;
+}
+
+/* ── Login ── */
+.row {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.input-nome {
+  flex: 1;
+  min-width: 180px;
+  border: 1px solid #c8cfe0;
+  border-radius: 6px;
+  padding: 9px 14px;
+  font-family: 'Courier New', Courier, monospace;
+  font-size: 14px;
+  color: #1a1a2e;
+  outline: none;
+}
+
+.input-nome:focus {
+  border-color: #1e7bef;
+}
+
+.btn {
+  padding: 9px 22px;
+  background-color: #1e7bef;
+  color: white;
+  border: none;
+  border-radius: 6px;
+  font-family: 'Courier New', Courier, monospace;
+  font-size: 13px;
+  font-weight: bold;
+  cursor: pointer;
+  letter-spacing: 1px;
+}
+
+.btn:hover {
+  background-color: #1565c0;
+}
+
+.btn:active {
+  transform: scale(0.97);
+}
+
+/* Mensagem de erro ou sucesso */
+.msg {
+  margin-top: 10px;
+  font-size: 13px;
+  min-height: 18px;
+}
+
+.msg-erro {
+  color: #e63946;
+}
+
+.msg-ok {
+  color: #1fd18a;
+}
+
+/* ── Tag do operador logado ── */
+.operador-tag {
+  font-size: 12px;
+  color: #0a6640;
+  background-color: #d4f5e5;
+  border-radius: 99px;
+  padding: 4px 14px;
+  display: inline-block;
+  margin-bottom: 4px;
+}
+
+/* ── Grid de 2 colunas ── */
+.grid2 {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+}
+
+/* Em telas pequenas, empilha */
+@media (max-width: 580px) {
+  .grid2 {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ── Select de máquinas ── */
+.select-maq {
+  width: 100%;
+  border: 1px solid #c8cfe0;
+  border-radius: 6px;
+  padding: 9px 12px;
+  font-family: 'Courier New', Courier, monospace;
+  font-size: 14px;
+  color: #1a1a2e;
+  background-color: white;
+  cursor: pointer;
+  outline: none;
+}
+
+.select-maq:focus {
+  border-color: #1e7bef;
+}
+
+/* Área de status da máquina */
+.status-box {
+  margin-top: 14px;
+  padding: 10px 14px;
+  background-color: #f4f6fb;
+  border: 1px solid #dde1ea;
+  border-radius: 6px;
+  font-size: 14px;
+  min-height: 42px;
+  color: #1a1a2e;
+}
+
+/* ── Sensor Térmico ── */
+.temp-row {
+  display: flex;
+  align-items: baseline;
+  gap: 6px;
+  margin-bottom: 14px;
+}
+
+.temp-num {
+  font-size: 48px;
+  font-weight: bold;
+  line-height: 1;
+  /* A cor muda via JavaScript */
+  color: #1fd18a;
+  transition: color 0.4s;
+}
+
+.temp-unit {
+  font-size: 18px;
+  color: #8892b0;
+}
+
+/* Barra de progresso */
+.barra-wrap {
+  height: 10px;
+  background-color: #eef0f5;
+  border: 1px solid #dde1ea;
+  border-radius: 99px;
+  overflow: hidden;
+  margin-bottom: 4px;
+}
+
+.barra-fill {
+  height: 100%;
+  width: 0%;
+  border-radius: 99px;
+  background-color: #1fd18a;
+  /* A cor e largura mudam via JavaScript */
+  transition: width 0.6s, background-color 0.4s;
+}
+
+/* Marcações da barra */
+.tick {
+  display: flex;
+  justify-content: space-between;
+  font-size: 10px;
+  color: #8892b0;
+  margin-bottom: 12px;
+}
+
+/* Status textual do sensor */
+.temp-status {
+  font-size: 13px;
+  font-weight: bold;
+  min-height: 18px;
+  /* A cor muda via JavaScript */
+  color: #1fd18a;
+  transition: color 0.4s;
+}
+
+.sensor-info {
+  font-size: 11px;
+  color: #8892b0;
+  margin-top: 6px;
+}
+
+/* ── Log de eventos ── */
+.log-lista {
+  list-style: none;
+  max-height: 140px;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.log-lista li {
+  font-size: 12px;
+  padding: 5px 10px;
+  border-left: 3px solid #dde1ea;
+  background-color: #f4f6fb;
+  border-radius: 0 4px 4px 0;
+  color: #8892b0;
+}
+
+/* Classes aplicadas pelo JavaScript no log */
+.l-acesso { border-left-color: #1e7bef; color: #1e7bef; }
+.l-maq    { border-left-color: #0fa3b1; color: #0fa3b1; }
+.l-alerta { border-left-color: #f5a623; color: #f5a623; }
+.l-perigo { border-left-color: #e63946; color: #e63946; }
+
+/* ── Painel bloqueado antes do login ── */
+.bloqueado {
+  opacity: 0.3;
+  pointer-events: none;
+  filter: blur(2px);
+  transition: opacity 0.5s, filter 0.5s;
+}
+
+.ativo {
+  opacity: 1;
+  pointer-events: all;
+  filter: none;
+}

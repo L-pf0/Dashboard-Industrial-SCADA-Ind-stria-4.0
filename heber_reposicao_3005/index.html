@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>SCADA – Dashboard Industrial</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- TOPO -->
+  <div class="topo">
+    <div>
+      <h1 class="topo-titulo">SCADA Industrial</h1>
+      <p class="topo-sub">Monitoramento em tempo real</p>
+    </div>
+    <span id="relogio" class="relogio">--:--:--</span>
+  </div>
+
+  <div class="painel">
+
+    <!-- LOGIN -->
+    <div class="card" id="card-login">
+      <p class="card-label">Acesso do operador</p>
+      <div class="row">
+        <input
+          class="input-nome"
+          id="campoNome"
+          type="text"
+          placeholder="Digite seu nome..."
+          maxlength="40"
+        />
+        <button class="btn" onclick="validarAcesso()">Entrar</button>
+      </div>
+      <p class="msg" id="msgAcesso"></p>
+    </div>
+
+    <!-- PAINEL PRINCIPAL (bloqueado até o login) -->
+    <div id="painelPrincipal" class="bloqueado">
+
+      <p id="tagOperador" class="operador-tag" style="display:none"></p>
+
+      <div class="grid2">
+
+        <!-- Seleção de Máquina -->
+        <div class="card">
+          <p class="card-label">Seleção de máquina</p>
+          <!-- O select é preenchido pelo JS com um laço for -->
+          <select class="select-maq" id="selectMaquina" onchange="verificarStatus(this.value)">
+          </select>
+          <div class="status-box" id="statusMaquina">—</div>
+        </div>
+
+        <!-- Sensor Térmico -->
+        <div class="card" id="cardSensor">
+          <p class="card-label">Sensor térmico</p>
+          <div class="temp-row">
+            <span class="temp-num" id="tempValor">--</span>
+            <span class="temp-unit">°C</span>
+          </div>
+          <div class="barra-wrap">
+            <div class="barra-fill" id="barraTemp"></div>
+          </div>
+          <div class="tick">
+            <span>20°</span><span>50°</span><span>80°</span><span>110°</span>
+          </div>
+          <p class="temp-status" id="tempStatus">Aguardando leitura...</p>
+          <p class="sensor-info">Atualiza a cada 2 segundos</p>
+        </div>
+
+      </div>
+
+      <!-- Log de Eventos -->
+      <div class="card">
+        <p class="card-label">Log de eventos</p>
+        <ul class="log-lista" id="listaLog"></ul>
+      </div>
+
+    </div><!-- /painelPrincipal -->
+
+  </div><!-- /painel -->
+
+  <script src="script.js"></script>
+</body>
+</html>
